@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daftar Akun Pengelola Toko - Kurnia Buku Polman - Sistem Informasi Monitoring & Manajemen SDM">
+    <meta name="keywords" content="Kurnia Buku, Polman, Registrasi, Daftar Akun, Toko Buku">
+    <meta name="author" content="Kurnia Buku Polman">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#10b981">
+    <meta property="og:title" content="Registrasi - Kurnia Buku Polman">
+    <meta property="og:description" content="Daftar akun pengelola toko Kurnia Buku Polman">
+    <meta property="og:type" content="website">
+    <title>Registrasi - Kurnia Buku Polman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container" role="main">
+        <div class="auth-header" style="margin-bottom: 24px;">
+            <div class="auth-logo" aria-hidden="true">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h1 class="auth-title">Kurnia Buku Polman</h1>
+            <p class="auth-subtitle">Daftar Akun Pengelola Toko</p>
+        </div>
+
+        <div class="auth-card">
+            <form id="registerForm" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="regName">NAMA LENGKAP</label>
+                    <input type="text" id="regName" class="form-input" placeholder="Masukkan nama lengkap" required autocomplete="name" aria-required="true" aria-describedby="regNameError" minlength="3">
+                    <span class="field-error" id="regNameError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regEmail">EMAIL PERUSAHAAN/PRIBADI</label>
+                    <input type="email" id="regEmail" class="form-input" placeholder="example@kurniabuku.com" required autocomplete="email" aria-required="true" aria-describedby="regEmailError">
+                    <span class="field-error" id="regEmailError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regPassword">PASSWORD</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regPassword" class="form-input" placeholder="Min. 8 karakter" required minlength="8" autocomplete="new-password" aria-required="true" aria-describedby="regPasswordError passwordStrength">
+                        <button type="button" class="password-toggle" id="toggleRegPassword" aria-label="Tampilkan password" tabindex="0">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="passwordStrength" aria-live="polite">
+                        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                        <span class="strength-text" id="strengthText"></span>
+                    </div>
+                    <span class="field-error" id="regPasswordError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regConfirmPassword">KONFIRMASI PASSWORD</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regConfirmPassword" class="form-input" placeholder="Ulangi password" required autocomplete="new-password" aria-required="true" aria-describedby="regConfirmError">
+                        <button type="button" class="password-toggle" id="toggleRegConfirmPassword" aria-label="Tampilkan konfirmasi password" tabindex="0">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span class="field-error" id="regConfirmError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regRole">ROLE/JABATAN</label>
+                    <select id="regRole" class="form-select" required aria-required="true" aria-describedby="regRoleError">
+                        <option value="">Pilih Jabatan</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Kasir">Kasir</option>
+                        <option value="Staff">Staff</option>
+                    </select>
+                    <span class="field-error" id="regRoleError" role="alert"></span>
+                </div>
+
+                <div id="registerError" class="form-error" style="display: none;" role="alert" aria-live="polite"></div>
+                <div id="registerSuccess" class="form-success" style="display: none;" role="status" aria-live="polite"></div>
+
+                <button type="submit" class="btn btn-primary btn-full btn-dark" id="registerBtn" aria-label="Buat Akun Sekarang">
+                    <span class="btn-text">Buat Akun Sekarang</span>
+                    <span class="btn-loading" style="display:none;"><span class="spinner"></span> Memproses...</span>
+                    <i class="fas fa-arrow-right btn-icon-right" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+
+        <div class="auth-footer-link">
+            <span>Sudah punya akun?</span>
+            <a href="index.html"><strong>Masuk di sini</strong></a>
+        </div>
+    </div>
+
+    <footer class="auth-footer" role="contentinfo">
+        <p>&copy; 2024 KURNIA BUKU POLMAN. ALL RIGHTS RESERVED.</p>
+        <div class="footer-links">
+            <a href="javascript:void(0)" onclick="showToastAuth('Halaman Privacy Policy sedang dalam pengembangan.', 'info')">Privacy Policy</a>
+            <a href="javascript:void(0)" onclick="showToastAuth('Halaman Terms of Service sedang dalam pengembangan.', 'info')">Terms of Service</a>
+            <a href="javascript:void(0)" onclick="showToastAuth('Hubungi kami di: admin@kurniabuku.com', 'info')">Help Center</a>
+        </div>
+    </footer>
+
+    <!-- Toast container for auth pages -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
