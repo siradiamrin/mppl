@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         initModals();
         initFilters();
         initMiscButtons();
+        initFAQ();
         await loadDashboard();
     } catch (err) {
         console.error('Initialization error:', err);
@@ -53,15 +54,6 @@ function showPageLoading(show) {
 // MISC BUTTONS (Notif, Settings, Support)
 // ============================================
 function initMiscButtons() {
-    document.getElementById('notifBtn')?.addEventListener('click', () => {
-        showToast('Belum ada notifikasi baru.', 'info');
-    });
-    document.getElementById('settingsBtn')?.addEventListener('click', () => {
-        showToast('Halaman pengaturan sedang dalam pengembangan.', 'info');
-    });
-    document.getElementById('supportBtn')?.addEventListener('click', () => {
-        showToast('Hubungi support di: admin@kurniabuku.com', 'info');
-    });
     document.getElementById('userAvatarBtn')?.addEventListener('click', () => {
         showToast(`Login sebagai: ${currentProfile?.full_name || currentUser?.email || 'User'}`, 'info');
     });
@@ -169,13 +161,6 @@ function initSidebar() {
         window.location.href = 'index.html';
     });
 
-    // Account
-    document.getElementById('nav-account')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        const name = currentProfile?.full_name || currentUser?.email || 'User';
-        const role = currentProfile?.role || 'Staff';
-        showToast(`Akun: ${name} (${role})`, 'info');
-    });
 
     // View All Transactions Link
     document.getElementById('viewAllTransactionsLink')?.addEventListener('click', (e) => {
@@ -533,13 +518,13 @@ function renderTransactions() {
     } else {
         tbody.innerHTML = pageData.map(t => `
             <tr>
-                <td class="cell-id">${t.transaction_id}</td>
+                <td class="cell-id">${escapeHtml(t.transaction_id)}</td>
                 <td class="cell-date">${formatDate(t.date)}</td>
                 <td>
-                    <div class="cell-desc">${t.description}</div>
-                    ${t.detail ? `<div class="cell-desc-sub">${t.detail}</div>` : ''}
+                    <div class="cell-desc">${escapeHtml(t.description)}</div>
+                    ${t.detail ? `<div class="cell-desc-sub">${escapeHtml(t.detail)}</div>` : ''}
                 </td>
-                <td><span class="badge ${getCategoryBadgeClass(t.category)}">${t.category.toUpperCase()}</span></td>
+                <td><span class="badge ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category).toUpperCase()}</span></td>
                 <td class="cell-amount ${t.type === 'pemasukan' ? 'income' : 'expense'}">
                     ${t.type === 'pemasukan' ? '+' : '-'}${formatCurrency(t.amount)}
                 </td>
@@ -669,12 +654,12 @@ function renderInventory() {
             const stockClass = b.stock <= b.min_stock ? 'stock-low' : b.stock > 50 ? 'stock-high' : 'stock-normal';
             return `
                 <tr>
-                    <td class="cell-id">${b.code}</td>
+                    <td class="cell-id">${escapeHtml(b.code)}</td>
                     <td>
-                        <div class="cell-desc">${b.title}</div>
-                        <div class="cell-desc-sub">${b.isbn ? 'ISBN: ' + b.isbn : ''}</div>
+                        <div class="cell-desc">${escapeHtml(b.title)}</div>
+                        <div class="cell-desc-sub">${b.isbn ? 'ISBN: ' + escapeHtml(b.isbn) : ''}</div>
                     </td>
-                    <td>${b.category}</td>
+                    <td>${escapeHtml(b.category)}</td>
                     <td><span class="stock-badge ${stockClass}">${b.stock}</span></td>
                     <td>${formatCurrency(b.price)}</td>
                     <td class="cell-actions">
@@ -796,14 +781,13 @@ function renderAttendance() {
             <tr>
                 <td>
                     <div style="display:flex;align-items:center;">
-                        <span class="staff-avatar ${colors[i % 5]}">${a.staff?.initials || '??'}</span>
-                        ${a.staff?.name || 'Unknown'}
+                        ${escapeHtml(a.staff?.name || 'Unknown')}
                     </div>
                 </td>
                 <td class="cell-date">${formatDateShort(a.date)}</td>
-                <td>${a.check_in || '<span class="text-red">--</span>'}</td>
-                <td>${a.check_out || '<span class="text-red">--</span>'}</td>
-                <td><span class="status-badge status-${a.status.toLowerCase()}">${a.status}</span></td>
+                <td>${a.check_in ? escapeHtml(a.check_in) : '<span class="text-red">--</span>'}</td>
+                <td>${a.check_out ? escapeHtml(a.check_out) : '<span class="text-red">--</span>'}</td>
+                <td><span class="status-badge status-${escapeHtml(a.status.toLowerCase())}">${escapeHtml(a.status)}</span></td>
                 <td><button class="action-btn action-edit" onclick="editAttendance(${a.id})">Edit</button></td>
             </tr>
         `).join('');
@@ -980,16 +964,16 @@ function renderCategoryBreakdown(transactions) {
 
     container.innerHTML = entries.slice(0, 4).map(([cat, amount], i) => `
         <div class="category-item">
-            <div>
+            <div style="flex:1;min-width:0;">
                 <div class="category-name">${cat}</div>
-                <div class="category-bar" style="width: ${(amount / maxVal * 100)}px; background: ${colors[i % colors.length]};"></div>
+                <div class="category-bar" style="width: ${(amount / maxVal * 100).toFixed(0)}%; background: ${colors[i % colors.length]};"></div>
             </div>
-            <span class="category-amount">Rp ${(amount / 1000).toFixed(0)}k</span>
+            <span class="category-amount">${formatCurrency(amount)}</span>
         </div>
     `).join('');
 
     const totalSales = Object.values(catData).reduce((s, v) => s + v, 0);
-    document.getElementById('reportTotalSales').textContent = `Rp ${(totalSales / 1000).toFixed(0)}k`;
+    document.getElementById('reportTotalSales').textContent = formatCurrency(totalSales);
 }
 
 function renderRecentActivity(transactions) {
@@ -997,12 +981,12 @@ function renderRecentActivity(transactions) {
     tbody.innerHTML = transactions.map(t => `
         <tr>
             <td class="cell-date">${formatDate(t.date)}</td>
-            <td class="cell-desc">${t.description}</td>
-            <td><span class="badge ${getCategoryBadgeClass(t.category)}">${t.category.toUpperCase()}</span></td>
+            <td class="cell-desc">${escapeHtml(t.description)}</td>
+            <td><span class="badge ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category).toUpperCase()}</span></td>
             <td class="cell-amount ${t.type === 'pemasukan' ? 'income' : 'expense'}">
                 ${t.type === 'pemasukan' ? '+' : '-'} ${formatCurrency(t.amount)}
             </td>
-            <td><span class="badge ${getStatusBadgeClass(t.status)}">${(t.status || 'completed').toUpperCase()}</span></td>
+            <td><span class="badge ${getStatusBadgeClass(t.status)}">${escapeHtml((t.status || 'completed')).toUpperCase()}</span></td>
         </tr>
     `).join('');
 }
@@ -1486,10 +1470,10 @@ function renderViewAllTransactions() {
     const tbody = document.getElementById('viewAllTrxBody');
     tbody.innerHTML = pageData.map(t => `
         <tr>
-            <td class="cell-id">#${t.transaction_id}</td>
+            <td class="cell-id">#${escapeHtml(t.transaction_id)}</td>
             <td class="cell-date">${formatDate(t.date)}</td>
-            <td class="cell-desc">${t.description}</td>
-            <td><span class="badge ${getCategoryBadgeClass(t.category)}">${t.category.toUpperCase()}</span></td>
+            <td class="cell-desc">${escapeHtml(t.description)}</td>
+            <td><span class="badge ${getCategoryBadgeClass(t.category)}">${escapeHtml(t.category).toUpperCase()}</span></td>
             <td class="cell-amount ${t.type === 'pemasukan' ? 'income' : 'expense'}">
                 ${t.type === 'pemasukan' ? '+' : '-'} ${formatCurrency(t.amount)}
             </td>
@@ -1519,4 +1503,33 @@ function filterViewAllTransactions() {
 
     viewAllState.page = 1;
     renderViewAllTransactions();
+}
+
+// ============================================
+// FAQ LOGIC
+// ============================================
+function initFAQ() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const questionBtn = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        
+        questionBtn.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            
+            // Close all other FAQs
+            faqItems.forEach(otherItem => {
+                otherItem.classList.remove('active');
+                const otherAnswer = otherItem.querySelector('.faq-answer');
+                if(otherAnswer) otherAnswer.style.maxHeight = null;
+            });
+            
+            // Toggle current FAQ
+            if (!isActive) {
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + "px";
+            }
+        });
+    });
 }

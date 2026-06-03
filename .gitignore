@@ -1,2 +1,20 @@
-.env*
-*env
+# Environment variables
+.env
+.env.*
+
+# Database scripts (sensitive schema info)
+database/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log

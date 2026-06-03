@@ -44,8 +44,6 @@
                 <i class="fas fa-search" aria-hidden="true"></i>
                 <input type="text" placeholder="Search data..." id="globalSearch" aria-label="Pencarian global">
             </div>
-            <button class="navbar-icon" id="notifBtn" aria-label="Notifikasi"><i class="fas fa-bell" aria-hidden="true"></i></button>
-            <button class="navbar-icon" id="settingsBtn" aria-label="Pengaturan"><i class="fas fa-cog" aria-hidden="true"></i></button>
             <div class="user-avatar" id="userAvatarBtn" role="button" tabindex="0" aria-label="Profil pengguna">
                 <span id="userAvatarInitial">A</span>
             </div>
@@ -84,15 +82,14 @@
             </nav>
 
             <div class="sidebar-bottom">
-                <a href="javascript:void(0)" class="sidebar-link" id="nav-account">
-                    <i class="fas fa-user-circle"></i>
-                    <span>Account</span>
+                <a href="javascript:void(0)" class="sidebar-link" data-page="faq" id="nav-faq">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help & FAQ</span>
                 </a>
                 <a href="javascript:void(0)" class="sidebar-link" id="nav-logout">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Logout</span>
                 </a>
-                <button class="sidebar-support-btn" id="supportBtn">SUPPORT</button>
             </div>
         </aside>
 
@@ -104,16 +101,16 @@
                 <!-- Stats Cards -->
                 <div class="stats-row">
                     <div class="stat-card">
-                        <span class="stat-label">TOTAL PEMASUKAN</span>
+                        <span class="stat-label">Total Pemasukan</span>
                         <span class="stat-value text-green" id="dashTotalIncome">Rp 0</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-label">TOTAL PENGELUARAN</span>
-                        <span class="stat-value text-dark" id="dashTotalExpense">Rp 0</span>
+                        <span class="stat-label">Total Pengeluaran</span>
+                        <span class="stat-value" id="dashTotalExpense">Rp 0</span>
                     </div>
                     <div class="stat-card stat-card-highlight">
-                        <span class="stat-label">SALDO AKHIR</span>
-                        <span class="stat-value text-dark" id="dashBalance">Rp 0</span>
+                        <span class="stat-label">Saldo Akhir</span>
+                        <span class="stat-value" id="dashBalance">Rp 0</span>
                     </div>
                 </div>
 
@@ -138,10 +135,10 @@
                                 <thead>
                                     <tr>
                                         <th>ID</th>
-                                        <th>DATE</th>
-                                        <th>DESCRIPTION</th>
-                                        <th>CATEGORY</th>
-                                        <th>AMOUNT</th>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody id="dashRecentTransactions">
@@ -179,21 +176,21 @@
                 
                 <div class="stats-row trx-summary">
                     <div class="stat-card stat-card-white">
-                        <span class="stat-label text-green">TOTAL PEMASUKAN</span>
+                        <span class="stat-label text-green">Total Pemasukan</span>
                         <div class="stat-row-inner">
                             <span class="stat-value" id="trxTotalIncome">Rp 0</span>
                             <span class="stat-trend text-green" id="trxIncomeTrend">↗12%</span>
                         </div>
                     </div>
                     <div class="stat-card stat-card-white">
-                        <span class="stat-label text-red">TOTAL PENGELUARAN</span>
+                        <span class="stat-label text-red">Total Pengeluaran</span>
                         <div class="stat-row-inner">
                             <span class="stat-value" id="trxTotalExpense">Rp 0</span>
                             <span class="stat-trend text-red" id="trxExpenseTrend">↘4%</span>
                         </div>
                     </div>
                     <div class="stat-card stat-card-dark">
-                        <span class="stat-label">SALDO BERSIH</span>
+                        <span class="stat-label">Saldo Bersih</span>
                         <div class="stat-row-inner">
                             <span class="stat-value text-white" id="trxBalance">Rp 0</span>
                             <i class="fas fa-copy text-white-50"></i>
@@ -216,6 +213,10 @@
                             <option value="Inventaris">Inventaris</option>
                             <option value="Pendapatan">Pendapatan</option>
                             <option value="Payroll">Payroll</option>
+                            <option value="Software">Software</option>
+                            <option value="Inventory">Inventory</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Utility">Utility</option>
                             <option value="Lainnya">Lainnya</option>
                         </select>
                     </div>
@@ -235,11 +236,11 @@
                             <thead>
                                 <tr>
                                     <th>ID</th>
-                                    <th>TANGGAL</th>
-                                    <th>DESKRIPSI</th>
-                                    <th>KATEGORI</th>
-                                    <th>JUMLAH</th>
-                                    <th>AKSI</th>
+                                    <th>Tanggal</th>
+                                    <th>Deskripsi</th>
+                                    <th>Kategori</th>
+                                    <th>Jumlah</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="transactionsTableBody">
@@ -270,21 +271,21 @@
                 <!-- Stats -->
                 <div class="stats-row">
                     <div class="stat-card">
-                        <span class="stat-label">TOTAL JUDUL BUKU</span>
+                        <span class="stat-label">Total Judul Buku</span>
                         <div class="stat-row-inner">
                             <span class="stat-value" id="invTotalBooks">0</span>
                             <span class="stat-trend text-green" id="invBooksTrend">+0 this month</span>
                         </div>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-label">TOTAL STOK FISIK</span>
+                        <span class="stat-label">Total Stok Fisik</span>
                         <div class="stat-row-inner">
                             <span class="stat-value" id="invTotalStock">0</span>
                             <span class="stat-sub">Total units</span>
                         </div>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-label text-red">STOK MENIPIS</span>
+                        <span class="stat-label text-red">Stok Menipis</span>
                         <div class="stat-row-inner">
                             <span class="stat-value text-red" id="invLowStock">0</span>
                             <span class="stat-sub text-red">Action required</span>
@@ -300,18 +301,22 @@
                             <input type="text" class="form-input" placeholder="Cari Judul atau ISBN..." id="invSearchInput">
                         </div>
                     </div>
-                    <select class="form-select filter-select" id="invCategoryFilter">
-                        <option value="">Semua Kategori</option>
-                        <option value="Pendidikan">Pendidikan</option>
-                        <option value="Novel">Novel</option>
-                        <option value="ATK">ATK</option>
-                        <option value="Komik">Komik</option>
-                    </select>
-                    <select class="form-select filter-select" id="invStatusFilter">
-                        <option value="">Semua Status</option>
-                        <option value="low">Stok Rendah</option>
-                        <option value="normal">Stok Normal</option>
-                    </select>
+                    <div class="filter-group">
+                        <select class="form-select filter-select" id="invCategoryFilter">
+                            <option value="">Semua Kategori</option>
+                            <option value="Pendidikan">Pendidikan</option>
+                            <option value="Novel">Novel</option>
+                            <option value="ATK">ATK</option>
+                            <option value="Komik">Komik</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select class="form-select filter-select" id="invStatusFilter">
+                            <option value="">Semua Status</option>
+                            <option value="low">Stok Rendah</option>
+                            <option value="normal">Stok Normal</option>
+                        </select>
+                    </div>
                 </div>
 
                 <!-- Inventory Table -->
@@ -320,12 +325,12 @@
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th>KODE BUKU</th>
-                                    <th>JUDUL BUKU</th>
-                                    <th>KATEGORI</th>
-                                    <th>STOK</th>
-                                    <th>HARGA SATUAN</th>
-                                    <th>AKSI</th>
+                                    <th>Kode Buku</th>
+                                    <th>Judul Buku</th>
+                                    <th>Kategori</th>
+                                    <th>Stok</th>
+                                    <th>Harga Satuan</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="inventoryTableBody">
@@ -356,21 +361,21 @@
                 <div class="stats-row">
                     <div class="stat-card">
                         <div class="stat-card-top">
-                            <span class="stat-label">TOTAL KARYAWAN</span>
+                            <span class="stat-label">Total Karyawan</span>
                             <i class="fas fa-users stat-icon"></i>
                         </div>
                         <span class="stat-value" id="staffTotal">0</span>
                     </div>
                     <div class="stat-card">
                         <div class="stat-card-top">
-                            <span class="stat-label">HADIR HARI INI</span>
+                            <span class="stat-label">Hadir Hari Ini</span>
                             <i class="fas fa-check-circle stat-icon text-green"></i>
                         </div>
                         <span class="stat-value text-green" id="staffPresent">0</span>
                     </div>
                     <div class="stat-card">
                         <div class="stat-card-top">
-                            <span class="stat-label">ALASAN/ABSEN</span>
+                            <span class="stat-label">Alasan / Absen</span>
                             <i class="fas fa-exclamation-circle stat-icon text-red"></i>
                         </div>
                         <span class="stat-value text-red" id="staffAbsent">0</span>
@@ -391,7 +396,7 @@
                             <input type="text" class="form-input" placeholder="Cari nama staf..." id="staffSearchInput">
                         </div>
                     </div>
-                    <button class="btn btn-dark" id="staffFilterBtn">Filter Data</button>
+                    <button class="btn btn-primary" id="staffFilterBtn">Filter Data</button>
                 </div>
 
                 <!-- Attendance Table -->
@@ -400,12 +405,12 @@
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th>NAMA STAF</th>
-                                    <th>TANGGAL</th>
-                                    <th>JAM MASUK</th>
-                                    <th>JAM KELUAR</th>
-                                    <th>STATUS</th>
-                                    <th>AKSI</th>
+                                    <th>Nama Staf</th>
+                                    <th>Tanggal</th>
+                                    <th>Jam Masuk</th>
+                                    <th>Jam Keluar</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="attendanceTableBody">
@@ -448,14 +453,14 @@
                 <!-- Report Stats -->
                 <div class="stats-row">
                     <div class="stat-card">
-                        <span class="stat-label text-green">LABA BERSIH</span>
+                        <span class="stat-label text-green">Laba Bersih</span>
                         <div class="stat-row-inner">
                             <span class="stat-value"><small>Rp</small> <span id="reportNetProfit">0</span></span>
                         </div>
                         <span class="stat-trend text-green" id="reportProfitTrend">↗ +0% vs last month</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-label">TOTAL PERTUMBUHAN</span>
+                        <span class="stat-label">Total Pertumbuhan</span>
                         <div class="stat-row-inner">
                             <span class="stat-value"><span id="reportGrowth">0</span> <small>%</small></span>
                         </div>
@@ -465,7 +470,7 @@
                         <span class="stat-sub">Target performance reach: 65%</span>
                     </div>
                     <div class="stat-card">
-                        <span class="stat-label">RATA-RATA KEHADIRAN STAF</span>
+                        <span class="stat-label">Rata-rata Kehadiran Staf</span>
                         <div class="stat-row-inner">
                             <span class="stat-value"><span id="reportAttendance">0</span> <small>%</small></span>
                         </div>
@@ -515,16 +520,95 @@
                         <table class="data-table">
                             <thead>
                                 <tr>
-                                    <th>DATE</th>
-                                    <th>DESCRIPTION</th>
-                                    <th>CATEGORY</th>
-                                    <th>AMOUNT</th>
-                                    <th>STATUS</th>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody id="reportActivityTable">
                             </tbody>
                         </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== FAQ PAGE ==================== -->
+            <section class="page" id="page-faq">
+                <div class="page-header">
+                    <div>
+                        <span class="page-badge">PUSAT BANTUAN</span>
+                        <h1 class="page-title">Frequently Asked Questions</h1>
+                        <p class="page-desc">Temukan jawaban atas pertanyaan yang paling sering diajukan seputar penggunaan sistem.</p>
+                    </div>
+                </div>
+
+                <div class="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Bagaimana cara mereset password akun staf saya?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Anda dapat mengklik tautan "Lupa Password?" pada halaman Login. Masukkan email Anda, lalu sistem akan mengirimkan tautan untuk mereset password langsung ke email Anda. Jika email tidak ditemukan, silakan hubungi Administrator (Manager).</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Apakah saya bisa menghapus transaksi yang salah input?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Ya, Anda bisa. Buka menu <strong>Transactions</strong>, cari transaksi yang salah, lalu klik tombol "Hapus" berwarna merah pada kolom Aksi. Namun, pastikan Anda memiliki akses atau izin dari Manager karena semua riwayat penghapusan (audit) akan tercatat oleh sistem.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Apa perbedaan Stok Fisik dan Stok Menipis pada Inventory?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p><strong>Total Stok Fisik</strong> adalah jumlah keseluruhan buku yang ada di gudang. Sedangkan <strong>Stok Menipis (Low Stock)</strong> adalah peringatan dari sistem bahwa ada buku yang jumlah stoknya sudah mencapai batas minimum yang Anda tetapkan (Stok Minimum/Alert), sehingga perlu segera di-restock.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Bagaimana format ekspor laporan yang didukung?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Saat ini sistem mendukung ekspor laporan ke dalam dua format utama: <strong>PDF Document</strong> untuk pencetakan dokumen formal, dan <strong>Excel Spreadsheet (CSV)</strong> untuk keperluan analisis data lanjutan menggunakan Microsoft Excel atau Google Sheets.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Kenapa ada karyawan yang statusnya 'Alfa' di absensi padahal dia masuk?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Sistem secara otomatis akan mencatat status 'Alfa' jika karyawan belum melakukan <i>Check-In</i> hingga jam kerja berakhir. Admin atau pihak SDM bisa mengubah status ini secara manual dengan mengklik tombol "Edit" di menu <strong>Staff Presence</strong> dan memperbarui status serta Jam Masuk.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 6 -->
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Data aplikasi lambat termuat, apa yang harus dilakukan?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Ini biasanya disebabkan oleh koneksi internet yang kurang stabil, karena sistem kami menyimpan dan mengambil data langsung dari Cloud Database (Supabase) secara Real-Time. Silakan periksa koneksi WiFi atau internet Anda, lalu muat ulang (Refresh) halaman browser.</p>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -574,15 +658,15 @@
             <form id="transactionForm">
                 <input type="hidden" id="trxEditId">
                 <div class="form-group">
-                    <label class="form-label">TANGGAL</label>
+                    <label class="form-label">Tanggal</label>
                     <input type="date" class="form-input" id="trxDate" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">DESKRIPSI</label>
+                    <label class="form-label">Deskripsi</label>
                     <textarea class="form-input form-textarea" id="trxDescription" placeholder="Masukkan detail transaksi..." required></textarea>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">KATEGORI</label>
+                    <label class="form-label">Kategori</label>
                     <select class="form-select" id="trxCategory" required>
                         <option value="">Pilih Kategori</option>
                         <option value="Penjualan Buku">Penjualan Buku</option>
@@ -591,18 +675,21 @@
                         <option value="Pendapatan">Pendapatan</option>
                         <option value="Payroll">Payroll</option>
                         <option value="Software">Software</option>
+                        <option value="Inventory">Inventory</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Utility">Utility</option>
                         <option value="Lainnya">Lainnya</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">TIPE</label>
+                    <label class="form-label">Tipe</label>
                     <select class="form-select" id="trxType" required>
                         <option value="pemasukan">Pemasukan</option>
                         <option value="pengeluaran">Pengeluaran</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">JUMLAH (RP)</label>
+                    <label class="form-label">Jumlah (Rp)</label>
                     <div class="currency-input">
                         <span class="currency-prefix">Rp</span>
                         <input type="number" class="form-input" id="trxAmount" placeholder="0" min="0" required>
@@ -627,15 +714,15 @@
             <form id="bookForm">
                 <input type="hidden" id="bookEditId">
                 <div class="form-group">
-                    <label class="form-label">ISBN / KODE BUKU</label>
+                    <label class="form-label">ISBN / Kode Buku</label>
                     <input type="text" class="form-input" id="bookIsbn" placeholder="Contoh: 978-602-...">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">JUDUL BUKU</label>
+                    <label class="form-label">Judul Buku</label>
                     <textarea class="form-input form-textarea" id="bookTitle" placeholder="Masukkan judul lengkap buku" required></textarea>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">KATEGORI</label>
+                    <label class="form-label">Kategori</label>
                     <select class="form-select" id="bookCategory" required>
                         <option value="">Pilih Kategori</option>
                         <option value="Pendidikan">Pendidikan</option>
@@ -647,16 +734,16 @@
                 </div>
                 <div class="form-row-2">
                     <div class="form-group">
-                        <label class="form-label">STOK AWAL</label>
+                        <label class="form-label">Stok Awal</label>
                         <input type="number" class="form-input" id="bookStock" value="0" min="0" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">STOK MINIMUM (ALERT)</label>
+                        <label class="form-label">Stok Minimum (Alert)</label>
                         <input type="number" class="form-input" id="bookMinStock" value="5" min="0" required>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">HARGA SATUAN</label>
+                    <label class="form-label">Harga Satuan</label>
                     <div class="currency-input">
                         <span class="currency-prefix">Rp</span>
                         <input type="number" class="form-input" id="bookPrice" placeholder="0" min="0" required>
@@ -678,27 +765,27 @@
             <form id="attendanceForm">
                 <input type="hidden" id="attEditId">
                 <div class="form-group">
-                    <label class="form-label">NAMA STAF</label>
+                    <label class="form-label">Nama Staf</label>
                     <select class="form-select" id="attStaffId" required>
                         <option value="">Pilih Staff</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">TANGGAL</label>
+                    <label class="form-label">Tanggal</label>
                     <input type="date" class="form-input" id="attDate" required>
                 </div>
                 <div class="form-row-2">
                     <div class="form-group">
-                        <label class="form-label">JAM MASUK</label>
+                        <label class="form-label">Jam Masuk</label>
                         <input type="time" class="form-input" id="attCheckIn">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">JAM KELUAR</label>
+                        <label class="form-label">Jam Keluar</label>
                         <input type="time" class="form-input" id="attCheckOut">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">STATUS</label>
+                    <label class="form-label">Status</label>
                     <select class="form-select" id="attStatus" required>
                         <option value="Hadir">Hadir</option>
                         <option value="Izin">Izin</option>
@@ -714,14 +801,14 @@
 
     <!-- Print Attendance Report Modal -->
     <div class="modal-overlay" id="printReportModal" style="display: none;">
-        <div class="modal-content">
+        <div class="modal-panel">
             <div class="modal-header">
                 <h2 class="modal-title">Cetak Laporan Absensi</h2>
                 <button class="modal-close" id="closePrintReportModal">&times;</button>
             </div>
-            <form id="printReportForm">
+            <form id="printReportForm" class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">RENTANG WAKTU</label>
+                    <label class="form-label">Rentang Waktu</label>
                     <select class="form-select" id="printPeriod">
                         <option value="month">Bulan Ini</option>
                         <option value="quarter">Kuartal Ini</option>
@@ -730,7 +817,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">PILIH KARYAWAN</label>
+                    <label class="form-label">Pilih Karyawan</label>
                     <div class="search-input-wrapper">
                         <i class="fas fa-search"></i>
                         <input type="text" class="form-input" placeholder="Semua Karyawan" id="printStaffSearch">
@@ -738,7 +825,7 @@
                     <div class="tag-list" id="printSelectedStaff"></div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">FORMAT FILE</label>
+                    <label class="form-label">Format File</label>
                     <div class="format-options">
                         <label class="format-option active">
                             <input type="radio" name="printFormat" value="pdf" checked>
@@ -762,14 +849,14 @@
 
     <!-- Export Data Modal -->
     <div class="modal-overlay" id="exportModal" style="display: none;">
-        <div class="modal-content">
+        <div class="modal-panel">
             <div class="modal-header">
                 <h2 class="modal-title">Konfigurasi Ekspor Laporan</h2>
                 <button class="modal-close" id="closeExportModal">&times;</button>
             </div>
-            <form id="exportForm">
+            <form id="exportForm" class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">PILIH PERIODE</label>
+                    <label class="form-label">Pilih Periode</label>
                     <select class="form-select" id="exportPeriod">
                         <option value="month">Bulan Ini</option>
                         <option value="quarter">Kuartal Ini</option>
@@ -777,7 +864,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">DATA YANG DISERTAKAN</label>
+                    <label class="form-label">Data yang Disertakan</label>
                     <div class="checkbox-group">
                         <label class="checkbox-wrapper">
                             <input type="checkbox" value="financial" checked>
@@ -794,7 +881,7 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">PILIH FORMAT FILE</label>
+                    <label class="form-label">Pilih Format File</label>
                     <div class="format-options">
                         <label class="format-option active">
                             <input type="radio" name="exportFormat" value="pdf" checked>
@@ -808,8 +895,10 @@
                         </label>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-dark btn-full">Generate & Unduh</button>
-                <button type="button" class="btn btn-outline btn-full" id="exportCancelBtn">Batal</button>
+                <div class="form-row-2" style="margin-top: 16px;">
+                    <button type="button" class="btn btn-outline btn-full" id="exportCancelBtn">Batal</button>
+                    <button type="submit" class="btn btn-dark btn-full">Generate & Unduh</button>
+                </div>
             </form>
         </div>
     </div>
@@ -846,11 +935,11 @@
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>ID TRANSAKSI</th>
-                            <th>TANGGAL</th>
-                            <th>DESKRIPSI</th>
-                            <th>KATEGORI</th>
-                            <th>JUMLAH</th>
+                            <th>ID Transaksi</th>
+                            <th>Tanggal</th>
+                            <th>Deskripsi</th>
+                            <th>Kategori</th>
+                            <th>Jumlah</th>
                         </tr>
                     </thead>
                     <tbody id="viewAllTrxBody">
