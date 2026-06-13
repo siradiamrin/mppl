@@ -1,115 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kurnia Buku Polman - Sistem Informasi Monitoring & Manajemen SDM Toko Buku">
-    <meta name="keywords" content="Kurnia Buku, Polman, Manajemen SDM, Toko Buku, Monitoring">
-    <meta name="author" content="Kurnia Buku Polman">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#10b981">
-    <meta property="og:title" content="Login - Kurnia Buku Polman">
-    <meta property="og:description" content="Sistem Informasi Monitoring & Manajemen SDM Toko Buku Kurnia Buku Polman">
-    <meta property="og:type" content="website">
-    <title>Login - Kurnia Buku Polman</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body class="auth-body">
-    <div class="auth-container" role="main">
-        <div class="auth-card">
-            <div class="auth-header">
-                <div class="auth-logo" aria-hidden="true">
-                    <i class="fas fa-book-open"></i>
-                </div>
-                <h1 class="auth-title">Kurnia Buku Polman</h1>
-                <p class="auth-subtitle">Sistem Informasi Monitoring & Manajemen SDM</p>
-            </div>
-
-            <form id="loginForm" class="auth-form" novalidate>
-                <div class="form-group">
-                    <label class="form-label" for="loginEmail">EMAIL ADDRESS</label>
-                    <input type="email" id="loginEmail" class="form-input" placeholder="nama@perusahaan.com" required autocomplete="email" aria-required="true" aria-describedby="loginEmailError">
-                    <span class="field-error" id="loginEmailError" role="alert"></span>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="loginPassword">PASSWORD</label>
-                    <div class="password-wrapper">
-                        <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required autocomplete="current-password" aria-required="true" aria-describedby="loginPasswordError" minlength="6">
-                        <button type="button" class="password-toggle" id="togglePassword" aria-label="Tampilkan password" tabindex="0">
-                            <i class="fas fa-eye" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                    <span class="field-error" id="loginPasswordError" role="alert"></span>
-                </div>
-
-                <div class="form-row">
-                    <label class="checkbox-wrapper">
-                        <input type="checkbox" id="rememberMe">
-                        <span class="checkbox-label">Ingat saya</span>
-                    </label>
-                    <a href="javascript:void(0)" class="form-link" id="forgotPasswordLink" role="button">Lupa Password?</a>
-                </div>
-
-                <div id="loginError" class="form-error" style="display: none;" role="alert" aria-live="polite"></div>
-                <div id="loginSuccess" class="form-success" style="display: none;" role="status" aria-live="polite"></div>
-
-                <button type="submit" class="btn btn-primary btn-full" id="loginBtn" aria-label="Masuk ke Dashboard">
-                    <span class="btn-text">Masuk ke Dashboard</span>
-                    <span class="btn-loading" style="display:none;"><span class="spinner"></span> Memproses...</span>
-                    <i class="fas fa-arrow-right btn-icon-right" aria-hidden="true"></i>
-                </button>
-            </form>
-
-            <div class="auth-footer-link">
-                <span>Belum punya akun?</span>
-                <a href="register.html">Daftar di sini</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Forgot Password Modal -->
-    <div class="modal-overlay" id="forgotPasswordModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
-        <div class="modal-content modal-sm">
-            <div class="modal-header">
-                <h2 class="modal-title" id="forgotModalTitle">Reset Password</h2>
-                <button class="modal-close" id="closeForgotModal" aria-label="Tutup modal" type="button">&times;</button>
-            </div>
-            <form id="forgotPasswordForm" novalidate>
-                <div class="form-group">
-                    <label class="form-label" for="resetEmail">EMAIL ADDRESS</label>
-                    <input type="email" id="resetEmail" class="form-input" placeholder="nama@perusahaan.com" required autocomplete="email" aria-required="true" aria-describedby="resetEmailError">
-                    <span class="field-error" id="resetEmailError" role="alert"></span>
-                </div>
-                <div id="resetMessage" class="form-success" style="display: none;" role="status" aria-live="polite"></div>
-                <div id="resetError" class="form-error" style="display: none;" role="alert" aria-live="polite"></div>
-                <button type="submit" class="btn btn-primary btn-full" id="resetSubmitBtn">
-                    <span class="btn-text">Kirim Link Reset</span>
-                    <span class="btn-loading" style="display:none;"><span class="spinner"></span> Mengirim...</span>
-                    <i class="fas fa-paper-plane btn-icon-right" aria-hidden="true"></i>
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <footer class="auth-footer" role="contentinfo">
-        <p>&copy; 2024 KURNIA BUKU POLMAN. ALL RIGHTS RESERVED.</p>
-        <div class="footer-links">
-            <a href="javascript:void(0)" onclick="showToastAuth('Halaman Privacy Policy sedang dalam pengembangan.', 'info')">PRIVACY POLICY</a>
-            <a href="javascript:void(0)" onclick="showToastAuth('Halaman Terms of Service sedang dalam pengembangan.', 'info')">TERMS OF SERVICE</a>
-            <a href="javascript:void(0)" onclick="showToastAuth('Hubungi kami di: admin@kurniabuku.com', 'info')">CONTACT</a>
-        </div>
-    </footer>
-
-    <!-- Toast container for auth pages -->
-    <div class="toast-container" id="toastContainer"></div>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/config.js"></script>
-    <script src="js/auth.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Kurnia Buku Polman - Dashboard (React)</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

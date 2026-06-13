@@ -18,3 +18,15 @@ desktop.ini
 
 # Logs
 *.log
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Vite
+.vite/
+
+# Backup
+_backup_static/
